@@ -1,0 +1,23 @@
+:root {
+  --color-bg: #F3F5F4;
+  --color-text: #17211F;
+  --color-action: #1F4E8C;
+  --color-marker: #F2C230;
+  --color-line: #C5CDCA;
+
+  --color-surface: #FFFFFF;
+  --color-action-text: #FFFFFF;
+
+  --font-heading: 'Archivo', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
