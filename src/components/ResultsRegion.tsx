@@ -1,30 +1,41 @@
 import { SITE_CONFIG } from '../config';
-import type { Listing } from '../data/listings';
+import type { DemoListing } from '../data/listings';
 import { ListingCard } from './ListingCard';
 
 interface ResultsRegionProps {
-  listings: Listing[];
+  listings: DemoListing[];
   totalCount: number;
-  query: string;
-  onClearSearch: () => void;
+  hasActiveFilters: boolean;
+  onResetFilters: () => void;
+  isMobileHidden: boolean;
 }
 
 export function ResultsRegion({
   listings,
   totalCount,
-  query,
-  onClearSearch,
+  hasActiveFilters,
+  onResetFilters,
+  isMobileHidden,
 }: ResultsRegionProps) {
-  const hasQuery = query.trim().length > 0;
-  const countLabel = hasQuery
-    ? `${listings.length} of ${totalCount} apartments`
-    : `${listings.length} apartments`;
+  const countLabel = hasActiveFilters
+    ? `${listings.length} of ${totalCount} properties`
+    : `${listings.length} properties`;
 
   return (
-    <section className="results-region" aria-labelledby="results-heading">
+    <section
+      id="main-content"
+      className={`results-region${isMobileHidden ? ' is-mobile-hidden' : ''}`}
+      aria-labelledby="results-heading"
+    >
+      <div className="demo-notice" role="note">
+        <strong>Illustrative listings:</strong> Property details, prices,
+        availability, and photos are sample placeholders for Sindhudurg — not
+        live properties for sale or rent.
+      </div>
+
       <div className="results-header">
         <h1 id="results-heading" className="results-heading">
-          Apartments for sale in {SITE_CONFIG.city}
+          Properties in {SITE_CONFIG.region}
         </h1>
         <p className="results-count num" aria-live="polite">
           {countLabel}
@@ -39,15 +50,18 @@ export function ResultsRegion({
         </div>
       ) : (
         <div className="empty-state">
+          <h2 className="empty-state__title">No matching properties</h2>
           <p className="empty-state__message">
-            No apartments match &ldquo;{query.trim()}&rdquo;.
+            Try clearing your keyword, switching taluka, or widening the budget
+            range to see all {totalCount} listings across
+            Sindhudurg.
           </p>
           <button
             type="button"
-            className="btn btn-secondary"
-            onClick={onClearSearch}
+            className="btn btn-primary"
+            onClick={onResetFilters}
           >
-            Clear search
+            Reset all filters
           </button>
         </div>
       )}

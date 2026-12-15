@@ -1,3 +1,5 @@
+import type { AreaBasis, AreaUnit } from '../data/listings';
+
 export function formatPrice(priceInr: number): string {
   if (priceInr >= 10_000_000) {
     const crores = Number((priceInr / 10_000_000).toFixed(2));
@@ -7,11 +9,24 @@ export function formatPrice(priceInr: number): string {
   return `₹${lakhs} L`;
 }
 
-export function formatPricePerSqFt(priceInr: number, carpetArea: number): string {
-  const perSqFt = Math.round(priceInr / carpetArea);
-  return `₹${perSqFt.toLocaleString('en-IN')} / sq ft`;
-}
+export function formatArea(
+  value: number,
+  unit: AreaUnit,
+  basis: AreaBasis,
+): string {
+  const formattedValue = value.toLocaleString('en-IN', {
+    maximumFractionDigits: 2,
+  });
 
-export function formatArea(carpetArea: number): string {
-  return `${carpetArea.toLocaleString('en-IN')} sq ft`;
+  if (unit === 'sq ft') {
+    const basisLabel =
+      basis === 'carpet'
+        ? 'carpet'
+        : basis === 'built-up'
+          ? 'built-up'
+          : 'plot';
+    return `${formattedValue} sq ft (${basisLabel})`;
+  }
+
+  return `${formattedValue} ${unit}`;
 }

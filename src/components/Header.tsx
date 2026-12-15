@@ -1,40 +1,76 @@
 import { Link, useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from '../config';
+import { useDemoCollections } from '../context/DemoCollectionsContext';
 
 export function Header() {
   const { pathname } = useLocation();
+  const { savedIds, compareIds } = useDemoCollections();
+
+  const isBuyActive = pathname === '/' || pathname.startsWith('/listings/');
 
   return (
     <header className="site-header">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <div className="site-header__inner">
-        <Link to="/" className="brand-link" aria-label={`${SITE_CONFIG.brand} home`}>
+        <Link
+          to="/"
+          className="brand-link"
+          aria-label={`${SITE_CONFIG.brand} ${SITE_CONFIG.region} home`}
+        >
           <svg
             className="brand-mark"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
             fill="none"
             aria-hidden="true"
           >
-            <rect x="2" y="16" width="20" height="5" fill="#17211F" />
-            <rect x="5" y="4" width="14" height="10" stroke="#17211F" strokeWidth="2" />
-            <rect x="9" y="8" width="6" height="6" fill="#F2C230" />
+            <rect x="2" y="20" width="24" height="5" fill="#1B2A24" />
+            <path d="M5 18V10L14 4L23 10V18" stroke="#1B2A24" strokeWidth="2" />
+            <rect x="11" y="12" width="6" height="6" fill="#B44B2B" />
           </svg>
           <span className="brand-text">
             <span className="brand-name">{SITE_CONFIG.brand}</span>
-            <span className="brand-city">{SITE_CONFIG.city}</span>
+            <span className="brand-region">{SITE_CONFIG.subtitle}</span>
           </span>
         </Link>
 
-        <nav className="site-nav" aria-label="Primary">
-          <Link
-            to="/"
-            className="site-nav__link"
-            aria-current={pathname === '/' ? 'page' : undefined}
-          >
-            Homes
-          </Link>
-        </nav>
+        <div className="header-right">
+          <nav className="site-nav" aria-label="Primary">
+            <Link
+              to="/"
+              className="site-nav__link site-nav__link--primary"
+              aria-current={isBuyActive ? 'page' : undefined}
+            >
+              Buy
+            </Link>
+            <Link
+              to="/list-property"
+              className="site-nav__link site-nav__link--primary"
+              aria-current={pathname === '/list-property' ? 'page' : undefined}
+            >
+              Sell
+            </Link>
+            <span className="site-nav__divider" aria-hidden="true" />
+            <Link
+              to="/saved"
+              className="site-nav__link site-nav__link--secondary"
+              aria-current={pathname === '/saved' ? 'page' : undefined}
+            >
+              Saved <span className="nav-count num">({savedIds.length})</span>
+            </Link>
+            <Link
+              to="/compare"
+              className="site-nav__link site-nav__link--secondary"
+              aria-current={pathname === '/compare' ? 'page' : undefined}
+            >
+              Compare{' '}
+              <span className="nav-count num">({compareIds.length})</span>
+            </Link>
+          </nav>
+        </div>
       </div>
     </header>
   );
